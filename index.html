@@ -13,6 +13,11 @@
   <meta property="og:title" content="An Open Letter to Anyone Considering Highden Temple Training or Its Offshoots">
   <meta property="og:description" content="An open reflection from former long-term participants, residents, teachers, investors, and leadership members connected to Highden Temple.">
   <meta property="og:url" content="https://highdenreflections.github.io/">
+  <meta property="og:image" content="https://highdenreflections.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An Open Letter to Anyone Considering Highden Temple Training or Its Offshoots">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://highdenreflections.github.io/">
   <link rel="icon" href="data:,">
   <style>
@@ -314,6 +319,43 @@
       color: #FAF8F5;
     }
 
+    /* Share */
+    .share {
+      margin: -8px 0 32px;
+    }
+
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .share-btn {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      line-height: 1.2;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .share-btn:hover {
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .share-msg {
+      min-height: 1.5em;
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
     /* Footer */
     footer {
       max-width: 680px;
@@ -334,7 +376,7 @@
     }
 
     @media print {
-      header, .print-btn, .skip-link, .contents {
+      header, .print-btn, .skip-link, .contents, .share {
         display: none !important;
       }
       body {
@@ -421,10 +463,8 @@
 
   <header>
     <div class="nav-container">
-      <a href="#letter" class="site-title">Highden Reflections</a>
+      <a href="#" class="site-title">Highden Reflections</a>
       <nav aria-label="Primary Navigation">
-        <button class="tab-btn active" id="btn-letter" aria-current="page" onclick="switchTab('letter')">Open Letter</button>
-        <button class="tab-btn" id="btn-statements" onclick="switchTab('statements')">Impact Statements</button>
         <button class="print-btn" onclick="window.print()" title="Print or save this page as a PDF">Print / PDF</button>
       </nav>
     </div>
@@ -435,6 +475,15 @@
     <section id="tab-letter" class="tab-panel active" aria-labelledby="heading-letter">
       <span class="eyebrow">Collective Statement &bull; Released December 2026</span>
       <h1 id="heading-letter" tabindex="-1">An Open Letter to Anyone Considering Highden Temple Training or Its Offshoots</h1>
+
+      <div class="share">
+        <div class="share-row">
+          <button type="button" class="share-btn" id="share-native" hidden>Share&hellip;</button>
+          <button type="button" class="share-btn" id="share-copy">Copy link</button>
+          <a class="share-btn" id="share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fhighdenreflections.github.io%2F" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+        <p class="share-msg" id="share-msg" role="status"></p>
+      </div>
 
       <p>We are a group of former participants, residents, teachers, investors and members of the leadership of Highden. Some of us were involved from the beginning of the school in 2017, and many devoted considerable periods of our lives to developing its teachings, trainings and community.</p>
 
@@ -728,42 +777,6 @@
         Signed by former members of the Highden community who endorse this statement.
       </div>
     </section>
-
-    <!-- TAB 2: IMPACT STATEMENTS -->
-    <section id="tab-statements" class="tab-panel" aria-labelledby="heading-statements">
-      <span class="eyebrow">Lived Experiences</span>
-      <h1 id="heading-statements" tabindex="-1">Impact Statements</h1>
-
-      <p>If you are a former participant, resident, facilitator, or family member affected by Highden Temple or its offshoot trainings and wish to share your experience, you can write to us directly. Every submission is read with care by former members who understand the terrain.</p>
-
-      <h3>How submissions work</h3>
-      <ul>
-        <li><strong>Published as written, or not at all.</strong> We do not edit submissions. If a statement can&rsquo;t be published as it stands, we will tell you why, and you are welcome to revise and resubmit.</li>
-        <li><strong>Your agreement first.</strong> Nothing goes live without your explicit written approval by email.</li>
-        <li><strong>No pressure.</strong> You are welcome to write simply to be heard by peers who understand, with no obligation to publish.</li>
-        <li><strong>Protect yourself.</strong> Please write from an email address that does not identify you. We will never ask for your real name.</li>
-      </ul>
-
-      <h3>What we won&rsquo;t publish</h3>
-      <p>To keep this page focused on lived experience, we will not publish:</p>
-      <ul>
-        <li>Personal attacks, insults, name-calling or mockery of any person.</li>
-        <li>Accusations of crimes or specific misconduct against named individuals.</li>
-        <li>Names, or details that could identify other people, including private individuals, partners, families and children.</li>
-        <li>Details that could identify you, unless you have told us otherwise and we have agreed.</li>
-        <li>Rumour, speculation or second-hand accounts presented as fact. Write about what you experienced or witnessed yourself.</li>
-        <li>Threats, calls to harass or contact anyone, or attempts to expose where people live or work.</li>
-        <li>Graphic descriptions of sexual or physical violence.</li>
-        <li>Advertising, promotion of other groups, teachers or services, or recruitment of any kind.</li>
-        <li>Statements we cannot reasonably confirm come from someone with direct experience of Highden.</li>
-      </ul>
-
-      <div class="callout">
-        <p><strong>Send an Impact Statement or Reflection:</strong><br>
-        Email <a href="mailto:highdenreflections@protonmail.com?subject=Impact%20Statement%20Submission">highdenreflections@protonmail.com</a></p>
-        <a class="btn-link" href="mailto:highdenreflections@protonmail.com?subject=Impact%20Statement%20Submission">Compose Email to Share Your Story</a>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -773,41 +786,43 @@
 
   <script>
     (function () {
-      var TABS = ['letter', 'statements'];
-      var TITLES = {
-        letter: 'Highden Reflections \u2014 An Open Letter',
-        statements: 'Impact Statements \u2014 Highden Reflections'
-      };
-
-      function show(name, moveFocus) {
-        if (TABS.indexOf(name) === -1) return;
-        TABS.forEach(function (t) {
-          var on = t === name;
-          var btn = document.getElementById('btn-' + t);
-          document.getElementById('tab-' + t).classList.toggle('active', on);
-          btn.classList.toggle('active', on);
-          if (on) { btn.setAttribute('aria-current', 'page'); }
-          else { btn.removeAttribute('aria-current'); }
-        });
-        document.title = TITLES[name];
-        window.scrollTo(0, 0);
-        if (moveFocus) {
-          document.getElementById('heading-' + name).focus({ preventScroll: true });
-        }
+      // Sharing: always the plain site address, never a section link
+      var SHARE_URL = 'https://highdenreflections.github.io/';
+      var msg = document.getElementById('share-msg');
+      function say(t) {
+        msg.textContent = t;
+        setTimeout(function () { msg.textContent = ''; }, 3000);
       }
 
-      // Buttons call this. Setting the hash makes Back/Forward work.
-      window.switchTab = function (name) {
-        if (window.location.hash === '#' + name) { show(name, true); }
-        else { window.location.hash = name; }
-      };
+      var nativeBtn = document.getElementById('share-native');
+      if (navigator.share) {
+        nativeBtn.hidden = false;
+        nativeBtn.addEventListener('click', function () {
+          navigator.share({
+            title: 'An Open Letter to Anyone Considering Highden Temple Training or Its Offshoots',
+            url: SHARE_URL
+          }).catch(function () {});
+        });
+      }
 
-      window.addEventListener('hashchange', function () {
-        show(window.location.hash.replace('#', ''), true);
+      document.getElementById('share-copy').addEventListener('click', function () {
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = SHARE_URL;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          say(ok ? 'Link copied.' : 'Copy this address: ' + SHARE_URL);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SHARE_URL).then(function () { say('Link copied.'); }, fallback);
+        } else { fallback(); }
       });
-
-      // Direct links: #letter, #statements
-      show(window.location.hash.replace('#', '') || 'letter', false);
     })();
   </script>
 </body>
