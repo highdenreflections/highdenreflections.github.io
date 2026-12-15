@@ -344,6 +344,10 @@
       text-decoration: none;
     }
 
+    .share-btn[hidden] {
+      display: none;
+    }
+
     .share-btn:hover {
       background-color: var(--surface);
       color: var(--ink);
@@ -490,7 +494,6 @@
           <button type="button" class="share-btn" id="share-native" hidden>Share&hellip;</button>
           <a class="share-btn" id="share-fb" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
           <a class="share-btn" id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a>
-          <a class="share-btn" id="share-bsky" href="#" target="_blank" rel="noopener noreferrer">Bluesky</a>
           <a class="share-btn" id="share-wa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a class="share-btn" id="share-mail" href="#">Email</a>
           <button type="button" class="share-btn" id="share-copy">Copy link</button>
@@ -692,21 +695,24 @@
       var both = encodeURIComponent(TITLE + ' ' + SHARE_URL);
       document.getElementById('share-fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
       document.getElementById('share-x').href = 'https://x.com/intent/post?text=' + t + '&url=' + u;
-      document.getElementById('share-bsky').href = 'https://bsky.app/intent/compose?text=' + both;
       document.getElementById('share-wa').href = 'https://wa.me/?text=' + both;
       document.getElementById('share-mail').href = 'mailto:?subject=' + t + '&body=' + u;
 
       // The phone's own share sheet lists Instagram and other installed apps.
-      // On computers it lists unrelated apps, so show it on touch devices only.
-      var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      // On computers it lists unrelated apps, so show it on phones and tablets only.
+      var touch = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       var nativeBtn = document.getElementById('share-native');
       if (navigator.share && touch) {
         nativeBtn.hidden = false;
         nativeBtn.addEventListener('click', function () {
           navigator.share({
-            title: 'An Open Letter: Reflections and Concerns from Our Time at Highden Temple',
+            title: TITLE,
             url: SHARE_URL
-          }).catch(function () {});
+          }).catch(function (err) {
+            if (!err || err.name !== 'AbortError') {
+              say('Sharing is not available here. Please use Copy link.');
+            }
+          });
         });
       }
 
