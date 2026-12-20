@@ -523,7 +523,7 @@
 
   <header>
     <div class="nav-container">
-      <a href="#letter" class="site-title">Highden Reflections</a>
+      <a href="/" class="site-title" onclick="switchTab('letter'); return false;">Highden Reflections</a>
       <nav aria-label="Primary Navigation">
         <button class="tab-btn active" id="btn-letter" aria-current="page" onclick="switchTab('letter')">Open Letter</button>
         <button class="tab-btn" id="btn-experiences" onclick="switchTab('experiences')">Shared Experiences</button>
@@ -841,15 +841,31 @@
           if (!first) { document.getElementById('heading-' + name).focus({ preventScroll: true }); }
         }
       }
-      function fromLocation() {
+      // The address bar follows the tab: /experiences.html for Shared Experiences,
+      // / for the letter, so a copied address always gives the right link preview.
+      function wanted() {
         var h = window.location.hash.replace('#', '');
-        show(h === 'experiences' ? 'experiences' : 'letter', true);
+        var onPath = /\/experiences\.html$/.test(window.location.pathname);
+        return (h === 'experiences' || onPath) ? 'experiences' : 'letter';
+      }
+      function fromLocation() {
+        var name = wanted();
+        if (name === 'experiences' && window.location.hash === '#experiences') {
+          try { history.replaceState(null, '', '/experiences.html'); } catch (e) {}
+        }
+        show(name, true);
       }
       window.switchTab = function (name) {
-        if (window.location.hash === '#' + name) { show(name, false); }
-        else { window.location.hash = name; }
+        if (name === current) { show(name, false); return; }
+        try {
+          history.pushState(null, '', name === 'experiences' ? '/experiences.html' : '/');
+          show(name, false);
+        } catch (e) {
+          window.location.hash = name;
+        }
       };
       window.addEventListener('hashchange', fromLocation);
+      window.addEventListener('popstate', fromLocation);
       fromLocation();
       if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitCards); }
       window.addEventListener('load', fitCards);
