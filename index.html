@@ -127,11 +127,11 @@
 
     .tab-btn {
       background: transparent;
-      border: 1px solid transparent;
-      color: var(--ink-muted);
+      border: 1px solid var(--ink-muted);
+      color: var(--ink);
       font-family: var(--sans);
-      font-size: 0.92rem;
-      padding: 6px 13px;
+      font-size: 0.95rem;
+      padding: 7px 14px;
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -139,13 +139,13 @@
 
     .tab-btn:hover {
       color: var(--ink);
-      background-color: var(--surface);
+      background-color: var(--surface-hover);
     }
 
     .tab-btn.active {
-      color: var(--ink);
-      background-color: var(--surface);
-      border-color: var(--border);
+      color: #FAF8F5;
+      background-color: var(--accent);
+      border-color: var(--accent);
       font-weight: 500;
     }
 
@@ -289,10 +289,12 @@
     /* Impact Statement Cards */
     .statement-card {
       background-color: var(--surface);
-      border-left: 3px solid var(--border);
+      border: 1px solid var(--ink-muted);
+      border-left: 5px solid var(--accent);
       padding: 22px 24px;
       margin: 24px 0;
       border-radius: 0 4px 4px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
     }
 
     .statement-meta {
@@ -317,6 +319,23 @@
     .btn-link:hover {
       background-color: var(--accent-hover);
       color: #FAF8F5;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-link.alt {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .btn-link.alt:hover {
+      background-color: var(--surface);
+      color: var(--accent);
     }
 
     .note {
@@ -526,7 +545,8 @@
       <a href="/" class="site-title" onclick="switchTab('letter'); return false;">Highden Reflections</a>
       <nav aria-label="Primary Navigation">
         <button class="tab-btn active" id="btn-letter" aria-current="page" onclick="switchTab('letter')">Open Letter</button>
-        <button class="tab-btn" id="btn-experiences" onclick="switchTab('experiences')">Shared Experiences</button>
+        <button class="tab-btn" id="btn-experiences" onclick="switchTab('experiences')">Share a Statement</button>
+        <button class="tab-btn" id="btn-voices" onclick="switchTab('voices')">Submitted Statements</button>
         <button class="print-btn" onclick="window.print()" title="Print or save this page as a PDF">Print / PDF</button>
       </nav>
     </div>
@@ -724,7 +744,7 @@
 
     <!-- TAB 2: SHARED EXPERIENCES -->
     <section id="tab-experiences" class="tab-panel" aria-labelledby="heading-experiences">
-      <h1 id="heading-experiences" tabindex="-1">Shared Experiences of Harm</h1>
+      <h1 id="heading-experiences" tabindex="-1">Share a Statement of Harm</h1>
 
       <div class="share">
         <div class="share-row">
@@ -741,14 +761,14 @@
 
       <p>This is a space for people to share their experiences of harm resulting from their time at Highden Temple. This is not a therapeutic space, but one where the impact of that harm can be listened to and hopefully support change.</p>
 
-      <p><a class="btn-link" href="https://forms.gle/7nD9VwJUtwMuVw5W8" target="_blank" rel="noopener noreferrer">Complete a statement</a></p>
+      <p class="btn-row"><a class="btn-link" href="https://forms.gle/7nD9VwJUtwMuVw5W8" target="_blank" rel="noopener noreferrer">Share a statement</a> <a class="btn-link" href="/voices.html" onclick="switchTab('voices'); return false;">Submitted statements</a></p>
 
       <h3>How it works</h3>
       <ul>
         <li><strong>Complete the following form:</strong> <a href="https://forms.gle/7nD9VwJUtwMuVw5W8" target="_blank" rel="noopener noreferrer">https://forms.gle/7nD9VwJUtwMuVw5W8</a></li>
         <li><strong>Published as written.</strong> We do not edit statements. If one can&rsquo;t be published, we will tell you why, and you are welcome to revise it.</li>
         <li><strong>Your own experience.</strong> By sending a statement, you confirm it is your own account.</li>
-        <li><strong>Anonymity.</strong> If you prefer to stay anonymous, let us know and we will post without your name.</li>
+        <li><strong>Anonymity.</strong> Statements are published without your name unless you give permission on the form.</li>
         <li><strong>Taking it back.</strong> You can ask us to remove your statement at any time. We will take it off this site.</li>
       </ul>
 
@@ -758,9 +778,16 @@
         <li>Accusations of crimes against an identifiable person.</li>
       </ul>
 
-      <h2 id="statements">Statements</h2>
+      <p class="note">The comments section on the website is disabled.</p>
+    </section>
 
-      <p>Published statements are the personal experiences and views of their authors.</p>
+    <!-- TAB 3: VOICES -->
+    <section id="tab-voices" class="tab-panel" aria-labelledby="heading-voices">
+      <h1 id="heading-voices" tabindex="-1">Submitted Statements</h1>
+
+      <p>Statements shared by people about their experiences of harm resulting from their time at Highden Temple.</p>
+
+      <p>Statements on this page are the personal accounts and opinions of their individual authors. They are published as submitted and have not been independently verified. Publishing a statement does not mean that Highden Reflections or any of its members endorses, confirms or adopts what it says.</p>
 
       <article class="statement-card">
         <span class="statement-meta">Anonymous &middot; December 2026</span>
@@ -773,7 +800,7 @@
         </div>
       </article>
 
-      <p class="note">The comments section on the website is disabled.</p>
+      <p><a class="btn-link" href="https://forms.gle/7nD9VwJUtwMuVw5W8" target="_blank" rel="noopener noreferrer">Share a statement</a></p>
     </section>
   </main>
 
@@ -788,7 +815,8 @@
       // letter, and section anchors (#fear, #leaving ...) still scroll to place.
       var TITLES = {
         letter: 'An Open Letter: Reflections and Concerns from Our Time at Highden Temple',
-        experiences: 'Shared Experiences \u2014 Highden Reflections'
+        experiences: 'Share a Statement \u2014 Highden Reflections',
+        voices: 'Submitted Statements \u2014 Highden Reflections'
       };
       // Statement cards: long statements show an excerpt and a Read more button.
       // Without script they simply show in full.
@@ -818,9 +846,11 @@
         }
       }
 
+      var TABS = ['letter', 'experiences', 'voices'];
+      var URLS = { letter: '/', experiences: '/experiences.html', voices: '/voices.html' };
       var current = null;
       function show(name, fromHash) {
-        ['letter', 'experiences'].forEach(function (t) {
+        TABS.forEach(function (t) {
           var on = t === name;
           var btn = document.getElementById('btn-' + t);
           document.getElementById('tab-' + t).classList.toggle('active', on);
@@ -845,20 +875,21 @@
       // / for the letter, so a copied address always gives the right link preview.
       function wanted() {
         var h = window.location.hash.replace('#', '');
-        var onPath = /\/experiences\.html$/.test(window.location.pathname);
-        return (h === 'experiences' || onPath) ? 'experiences' : 'letter';
+        if (h === 'experiences' || h === 'voices') { return h; }
+        var m = /\/(experiences|voices)\.html$/.exec(window.location.pathname);
+        return m ? m[1] : 'letter';
       }
       function fromLocation() {
         var name = wanted();
-        if (name === 'experiences' && window.location.hash === '#experiences') {
-          try { history.replaceState(null, '', '/experiences.html'); } catch (e) {}
+        if (name !== 'letter' && window.location.hash === '#' + name) {
+          try { history.replaceState(null, '', URLS[name]); } catch (e) {}
         }
         show(name, true);
       }
       window.switchTab = function (name) {
         if (name === current) { show(name, false); return; }
         try {
-          history.pushState(null, '', name === 'experiences' ? '/experiences.html' : '/');
+          history.pushState(null, '', URLS[name]);
           show(name, false);
         } catch (e) {
           window.location.hash = name;
@@ -924,7 +955,7 @@
       }
 
       setupShare('share', 'https://highdenreflections.github.io/', 'An Open Letter: Reflections and Concerns from Our Time at Highden Temple');
-      setupShare('xshare', 'https://highdenreflections.github.io/experiences.html', 'Shared Experiences of Harm');
+      setupShare('xshare', 'https://highdenreflections.github.io/experiences.html', 'Share a Statement of Harm');
     })();
   </script>
   <script data-goatcounter="https://reflections.goatcounter.com/count"
