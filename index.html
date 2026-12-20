@@ -319,6 +319,53 @@
       color: #FAF8F5;
     }
 
+    .note {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 8px 0 0;
+    }
+
+    .statement-body {
+      position: relative;
+    }
+
+    .statement-card.collapsed .statement-body {
+      max-height: 7.5em;
+      overflow: hidden;
+    }
+
+    .statement-card.collapsed .statement-body::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3.2em;
+      background: linear-gradient(to bottom, transparent, var(--surface));
+    }
+
+    .read-more {
+      background: none;
+      border: 0;
+      padding: 0;
+      margin-top: 10px;
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    @media print {
+      .statement-card.collapsed .statement-body {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .statement-body::after, .read-more {
+        display: none !important;
+      }
+    }
+
     /* Share */
     .share {
       margin: -8px 0 32px;
@@ -476,8 +523,10 @@
 
   <header>
     <div class="nav-container">
-      <a href="#" class="site-title">Highden Reflections</a>
+      <a href="#letter" class="site-title">Highden Reflections</a>
       <nav aria-label="Primary Navigation">
+        <button class="tab-btn active" id="btn-letter" aria-current="page" onclick="switchTab('letter')">Open Letter</button>
+        <button class="tab-btn" id="btn-experiences" onclick="switchTab('experiences')">Shared Experiences</button>
         <button class="print-btn" onclick="window.print()" title="Print or save this page as a PDF">Print / PDF</button>
       </nav>
     </div>
@@ -672,6 +721,47 @@
         Amelia, Jonathan, Joyah, Richard, Regan, Winter &amp; Yvette
       </div>
     </section>
+
+    <!-- TAB 2: SHARED EXPERIENCES -->
+    <section id="tab-experiences" class="tab-panel" aria-labelledby="heading-experiences">
+      <h1 id="heading-experiences" tabindex="-1">Shared Experiences of Harm</h1>
+
+      <p>This is a space for people to share their experiences of harm resulting from their time at Highden Temple. This is not a therapeutic space, but one where the impact of that harm can be listened to and hopefully support change.</p>
+
+      <p><a class="btn-link" href="https://forms.gle/7nD9VwJUtwMuVw5W8" target="_blank" rel="noopener noreferrer">Complete a statement</a></p>
+
+      <h3>How it works</h3>
+      <ul>
+        <li><strong>Complete the following form:</strong> <a href="https://forms.gle/7nD9VwJUtwMuVw5W8" target="_blank" rel="noopener noreferrer">https://forms.gle/7nD9VwJUtwMuVw5W8</a></li>
+        <li><strong>Published as written.</strong> We do not edit statements. If one can&rsquo;t be published, we will tell you why, and you are welcome to revise it.</li>
+        <li><strong>Your own experience.</strong> By sending a statement, you confirm it is your own account.</li>
+        <li><strong>Anonymity.</strong> If you prefer to stay anonymous, let us know and we will post without your name.</li>
+        <li><strong>Taking it back.</strong> You can ask us to remove your statement at any time. We will take it off this site.</li>
+      </ul>
+
+      <h3>We won&rsquo;t publish</h3>
+      <ul>
+        <li>Personal attacks, insults or mockery.</li>
+        <li>Accusations of crimes against an identifiable person.</li>
+      </ul>
+
+      <h2 id="statements">Statements</h2>
+
+      <p>Published statements are the personal experiences and views of their authors.</p>
+
+      <article class="statement-card">
+        <span class="statement-meta">Anonymous &middot; December 2026</span>
+        <div class="statement-body">
+        <p>I came to Highden believing I had found a legitimate path of spirituality, guided by people who were keepers of wisdom and lineage. I trusted that those leading the work knew what they were doing, and perhaps had studied spiritual traditions or had genuine experience in spiritual leadership.</p>
+        <p>Instead, I found myself being guided into practices that, in my experience, had very little to do with authentic spirituality. I felt I had entered a kind of New Age rabbit hole, where things seemed to be made up as they went along, without any clear grounding or spiritual component.</p>
+        <p>These practices included among so many things erotic rituals that were said to help me 'land my soul'; 'dark feedback', in which the group would identify and reflect back my shadows and fears; and screaming at a figure of the devil (Baphomet) as a way of accessing my rage, supposedly in the name of soul power.</p>
+        <p>The harm of having been so deeply misguided has been difficult to come to terms with. It has taken me a great deal of time to disentangle myself from the teachings, beliefs and culture that had become so deeply impressed upon my psyche.</p>
+        <p>For years, I experienced profound disillusionment. At times, I struggled to make sense of the world around me and I lost trust in myself and others. The experience left me questioning so much of what I had believed, and it has taken years to find my way back and begin to recover.</p>
+        </div>
+      </article>
+
+      <p class="note">The comments section on the website is disabled.</p>
+    </section>
   </main>
 
   <footer>
@@ -681,6 +771,76 @@
 
   <script>
     (function () {
+      // Tabs. #experiences shows the second tab; any other hash shows the
+      // letter, and section anchors (#fear, #leaving ...) still scroll to place.
+      var TITLES = {
+        letter: 'An Open Letter: Reflections and Concerns from Our Time at Highden Temple',
+        experiences: 'Shared Experiences \u2014 Highden Reflections'
+      };
+      // Statement cards: long statements show an excerpt and a Read more button.
+      // Without script they simply show in full.
+      function fitCards() {
+        var cards = document.querySelectorAll('.statement-card');
+        for (var i = 0; i < cards.length; i++) {
+          (function (card) {
+            var body = card.querySelector('.statement-body');
+            if (!body || card.getAttribute('data-ready') || card.offsetParent === null) return;
+            card.setAttribute('data-ready', '1');
+            var limit = parseFloat(getComputedStyle(body).fontSize) * 7.5;
+            if (body.scrollHeight <= limit + 48) return;
+            card.classList.add('collapsed');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'read-more';
+            btn.textContent = 'Read more';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.addEventListener('click', function () {
+              var open = card.classList.toggle('collapsed') === false;
+              btn.textContent = open ? 'Read less' : 'Read more';
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+              if (!open && card.getBoundingClientRect().top < 0) { card.scrollIntoView(); }
+            });
+            card.appendChild(btn);
+          })(cards[i]);
+        }
+      }
+
+      var current = null;
+      function show(name, fromHash) {
+        ['letter', 'experiences'].forEach(function (t) {
+          var on = t === name;
+          var btn = document.getElementById('btn-' + t);
+          document.getElementById('tab-' + t).classList.toggle('active', on);
+          btn.classList.toggle('active', on);
+          if (on) { btn.setAttribute('aria-current', 'page'); }
+          else { btn.removeAttribute('aria-current'); }
+        });
+        document.title = TITLES[name];
+        fitCards();
+        var id = window.location.hash.replace('#', '');
+        var target = name === 'letter' && id ? document.getElementById(id) : null;
+        var changed = current !== name;
+        var first = current === null;
+        current = name;
+        if (target) { target.scrollIntoView(); }
+        else if (changed || !fromHash) {
+          window.scrollTo(0, 0);
+          if (!first) { document.getElementById('heading-' + name).focus({ preventScroll: true }); }
+        }
+      }
+      function fromLocation() {
+        var h = window.location.hash.replace('#', '');
+        show(h === 'experiences' ? 'experiences' : 'letter', true);
+      }
+      window.switchTab = function (name) {
+        if (window.location.hash === '#' + name) { show(name, false); }
+        else { window.location.hash = name; }
+      };
+      window.addEventListener('hashchange', fromLocation);
+      fromLocation();
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitCards); }
+      window.addEventListener('load', fitCards);
+
       // Sharing: always the plain site address, never a section link
       var SHARE_URL = 'https://highdenreflections.github.io/';
       var msg = document.getElementById('share-msg');
